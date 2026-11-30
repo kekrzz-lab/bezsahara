@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- ВСТАВЬТЕ СЮДА ссылку на форму продаж (адрес веб-приложения, заканчивается на /exec) -->
+<meta name="form-url" content="https://script.google.com/macros/s/AKfycbyoHugXK4JAV-qL8cVW_h2SVHbZ1uXmoz6S9CmABfGA0OonicZ-CvlLRKcrZhZW5Kvf/exec">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Без Сахара</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Без Сахара">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ECEAE4">
+<style>
+  html,body{margin:0;height:100%;background:#ECEAE4;color:#473C35;font:16px/1.5 -apple-system,system-ui,sans-serif}
+  body{padding:env(safe-area-inset-top) 0 0;box-sizing:border-box}
+  iframe{display:block;border:0;width:100%;height:100%}
+  .msg{max-width:420px;margin:15vh auto 0;padding:24px;text-align:center}
+  .msg img{width:96px;height:96px;border-radius:22px}
+</style>
+</head>
+<body>
+<script>
+  var url = document.querySelector('meta[name="form-url"]').content.trim();
+  if (/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(url)) {
+    var f = document.createElement('iframe');
+    f.src = url;
+    f.title = 'Продажа — Без Сахара';
+    f.allow = 'clipboard-write';
+    document.body.appendChild(f);
+  } else {
+    document.body.innerHTML = '<div class="msg"><img src="apple-touch-icon.png" alt=""><p>Ссылка на форму продаж ещё не вставлена в файл index.html.</p></div>';
+  }
+</script>
+</body>
+</html>
